@@ -1,5 +1,7 @@
 #include "darr.h"
 
+#include <stdio.h>
+
 #include <string.h>
 #include <assert.h>
 #include "debugmalloc.h"
@@ -33,7 +35,7 @@ Darr *darr_push(Darr *arr, void *value){
   if(arr->arr_size == arr->capacity){
     arr->capacity *= 2;
     arr->data = realloc(arr->data, arr->member_size * arr->capacity);
-    assert(arr->member_size && "realloc failed somehow");
+    assert(arr->data != NULL && "realloc failed somehow");
   }
 
   memcpy((char*)arr->data + arr->arr_size * arr->member_size, value, arr->member_size);
