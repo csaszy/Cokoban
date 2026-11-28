@@ -8,7 +8,7 @@ A projekt _Terminal User Interface_-e (később: TUI) elkészítése közben fel
 * hogyan kezeljük az egyes menük működéséhez szükséges állapotokat (hol hozzuk létre, mikor szabadítsuk fel, stb…)?
 * hogyan lehetne átláthatóan meghatározni egy-egy UI elem helyzetét?
 
-Ezek, és sok más hasonló probléma megoldására létrehozott rendszer végül egy különálló könyvtárrá nőtte ki magát. Ez egyben azt is jelenti, hogy teljesen különálló magától a Cokoban játéktól, így más TUI-eket is meg lehet vele valósítani. 
+Ezek, és sok más hasonló probléma megoldására létrehozott rendszer végül egy különálló könyvtárrá nőtte ki magát. Ez egyben azt is jelenti, hogy teljesen különálló magától a Cokoban játéktól, így más TUI-eket is meg lehet vele valósítani. A felületét a @ref tui_module csoport foglalja össze. 
 
 ## Működése
 
