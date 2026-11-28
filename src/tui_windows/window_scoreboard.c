@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <vec2/vec2.h>
+#include <vec2.h>
 
 #include "window_constants.h"
 

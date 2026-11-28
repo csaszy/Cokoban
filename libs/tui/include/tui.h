@@ -8,8 +8,8 @@
  */
 
 #include <econio/econio.h>
-#include <vec2/vec2.h>
-#include "darr.h"
+#include <vec2.h>
+#include <darr.h>
 #include "events.h"
 
 

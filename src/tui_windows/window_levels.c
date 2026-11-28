@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <vec2/vec2.h>
+#include <vec2.h>
 #include <string.h>
 #include <assert.h>
 

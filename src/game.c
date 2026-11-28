@@ -1,7 +1,7 @@
 #include <math.h>
 
 #include "debugmalloc.h" 
-#include <vec2/vec2.h>
+#include <vec2.h>
 #include <econio/econio.h> 
 
 #include "tui_windows/window_constants.h"

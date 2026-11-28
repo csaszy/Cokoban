@@ -1,5 +1,5 @@
 #include <econio/econio.h>
-#include <vec2/vec2.h>
+#include <vec2.h>
 #include <locale.h>
 #include <windows.h>
 #include <stddef.h>

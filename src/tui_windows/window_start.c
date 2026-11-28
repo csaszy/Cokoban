@@ -1,5 +1,5 @@
 #include <string.h>
-#include <vec2/vec2.h>
+#include <vec2.h>
 
 #include "window_constants.h"
 
@@ -69,19 +69,6 @@ void name_field_on_event(TuiObject *self, TUI_Event event){
   }
 }
 
-void hint_render(TuiObject *self, Screen *s){
-  const char *str = "(Nyomj [Enter]-t a kezdeshez!)";
-  int c = 0;
-  for(int i = 0; i < self->size.x; ++i){
-    tui_putc(self, (Cell) {
-      .c = str[c] != '\0' ? str[c] : ' ',
-      .background_color = COL_DARKGRAY,
-      .foreground_color = COL_BLACK
-    }, i32vec2_create(i, 0), s);
-    if(str[c] != '\0') c++;
-  }
-}
-
 void w_start_init(TuiObject *root, EventSystem *event_system){
   TuiObject *window_root = tui_create_tuiobj(root, &(TuiObjectDimensions){
     .horizontal_alignment = ALIGN_START,
@@ -99,6 +86,15 @@ void w_start_init(TuiObject *root, EventSystem *event_system){
   });
   tui_tuiobj_set_render_action(title, title_render);
 
+  TuiObject *name_hint = tui_create_tuiobj(window_root, &(TuiObjectDimensions){
+    .horizontal_alignment = ALIGN_CENTER,
+    .vertical_alignment = ALIGN_CENTER,
+    .offset = i32vec2_create(0, -2),
+    .size = i32vec2_create(30, 1)
+  });
+  wc_set_hint_text_helper(name_hint, "Add meg a neved:");
+  tui_tuiobj_set_render_action(name_hint, wc_hint_render_action);
+
   TuiObject *name_field = tui_create_tuiobj(window_root, &(TuiObjectDimensions){
     .horizontal_alignment = ALIGN_CENTER,
     .vertical_alignment = ALIGN_CENTER,
@@ -115,5 +111,6 @@ void w_start_init(TuiObject *root, EventSystem *event_system){
     .offset = i32vec2_create(0, 2),
     .size = i32vec2_create(30, 1)
   });
-  tui_tuiobj_set_render_action(hint, hint_render);
+  wc_set_hint_text_helper(hint, "(Nyomj [Enter]-t a kezdeshez!)");
+  tui_tuiobj_set_render_action(hint, wc_hint_render_action);
 }

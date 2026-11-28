@@ -1,7 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include <vec2/vec2.h>
+#include <vec2.h>
 
 typedef struct {
     i32Vec2 player;
