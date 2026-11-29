@@ -76,7 +76,7 @@ void w_start_init(TuiObject *root, EventSystem *event_system){
     .offset = i32vec2_create(0, 3),
     .size = root->size 
   });
-  tui_tuiobj_set_render_action(root, wc_root_render_action);
+  tui_tuiobj_set_render_action(window_root, wc_root_render_action);
 
   TuiObject *title = tui_create_tuiobj(window_root, &(TuiObjectDimensions){
     .horizontal_alignment = ALIGN_CENTER,

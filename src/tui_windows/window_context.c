@@ -40,7 +40,7 @@ void on_go_to_scoreboard(TuiObject *self, TUI_Event event){
 void on_start_game(TuiObject *self, TUI_Event event){
   WindowContextState *state = (WindowContextState *)self->state;
   if(event.scoreboard.level_name != NULL)
-    strncpy(state->level_name, event.scoreboard.level_name, MAX_LEVEL_NAME_LENGTH);
+    strncpy(state->level_name, event.start_game.level_name, MAX_LEVEL_NAME_LENGTH);
 
   tui_remove_and_free_all_child(self);
   w_game_init(self, state->level_name, state->player_name, self->p_event_system);

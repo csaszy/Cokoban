@@ -45,7 +45,7 @@ void tui_tuiobj_set_render_action(TuiObject *obj, void (*render_action)(TuiObjec
 }
 
 void *tui_tuiobj_add_state(TuiObject *obj, int state_size, void (*state_free_action)(void *)){
-  if(obj->state == NULL) free(obj->state);
+  if(obj->state != NULL) free(obj->state);
 
   void *p_state = calloc(1,state_size);
   if(p_state == NULL) assert(0 && "malloc failed");
@@ -64,8 +64,8 @@ void tui_attach_tuiobj(TuiObject *parent, TuiObject *obj){
 }
 
 void tui_remove_and_free_all_child(TuiObject *obj){
-  for(int i = 0; i < darr_size(obj->children); ++i){
-    TuiObject **child = (TuiObject **)darr_get(obj->children, i);
+  while(darr_size(obj->children) > 0){
+    TuiObject **child = (TuiObject **) darr_get(obj->children, 0);
     tui_free_tuiobj(*child);
   }
 }
@@ -130,8 +130,9 @@ int tui_puts(TuiObject *obj, char *str, Cell cell, i32Vec2 pos, Screen *p_screen
   int count = 0;
   for(int i = 0; str[i] != '\0'; ++i){
     sample.c = str[i];
-    pos.x++;
     tui_putc(obj, sample, pos, p_screen);
+
+    pos.x++;
     count++;
   }
   return count;
@@ -207,6 +208,9 @@ void tui_render_accumulate(TuiObject *parent, i32Vec2 global_offset, Screen *p_s
 }
 
 void tui_render(TuiObject *root, Screen *p_screen){
+  for(int i = 0; i < p_screen->size.x * p_screen->size.y; ++i)
+    p_screen->curr_content[i] = DEFAULT_CELL; 
+
   tui_render_accumulate(root, (i32Vec2){.x = 0, .y = 0}, p_screen);
   tui_draw_diff(p_screen);
 
@@ -281,7 +285,7 @@ void _tui_dispatch_event(TuiObject *root, TUI_Event event){
 void tui_dispatch_events_in_queue(TuiObject *root, EventSystem *event_system){
   if(event_system == NULL) return;
   while (darr_size(event_system->event_queue) > 0) {
-    TUI_Event *current_event = (TUI_Event*)darr_get(event_system->event_queue, darr_size(event_system->event_queue) - 1);
+    TUI_Event *current_event = (TUI_Event*)darr_get(event_system->event_queue, 0);
     _tui_dispatch_event(root, *current_event);
     _tui_events_pop(event_system);
   }

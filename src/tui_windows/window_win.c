@@ -55,7 +55,7 @@ void w_win_init(TuiObject *root, EventSystem *event_system, char *player_name, c
     .offset = i32vec2_create(0, 3),
     .size = root->size 
   });
-  tui_tuiobj_set_render_action(root, wc_root_render_action);
+  tui_tuiobj_set_render_action(window_root, wc_root_render_action);
   tui_events_subscribe(window_root, on_event, event_system);
 
   TuiObject *title = tui_create_tuiobj(window_root, &(TuiObjectDimensions){
