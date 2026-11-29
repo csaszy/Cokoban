@@ -1,5 +1,7 @@
-
 # Cokoban {#mainpage}
+
+**Készítette:** Császár Bálint  
+**Forráskód:** <https://github.com/csaszy/Cokoban>
 
 ## Áttekintés
 
