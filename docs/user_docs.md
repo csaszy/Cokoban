@@ -4,6 +4,7 @@
 ## A játék leírása
 
 A pályán falak, dobozok és célmezők vannak. A feladat az, hogy a játékos minden dobozt rátolja az egyik célmezőre. Fontos, hogy a dobozokat csak tolni lehet, húzni nem. Természetesen a falak mind a játékos, mind a dobozok mozgását akadályozzák. Ha a játékos olyan lépést kísérel meg, amelyik falnak ütközne, a lépés nem hajtódik végre.
+Fontos megemlíteni, hogy ez a megvalósítás annyiban tér el az eredeti játéktól, hogy itt egymás után több dobozt is lehet tolni egyszerre. (Tesztelés során így élvezhetőbbnek mutatkozott a játékmenet.) 
 
 A játékos jelölései a képernyőn:
 

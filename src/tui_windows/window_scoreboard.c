@@ -12,7 +12,7 @@
 #define MAX_SCORE_LENGTH MAX_PLAYER_NAME_LENGTH + MAX_SCORE_NUMBER_LENGTH
 
 typedef struct{
-  char name[MAX_PLAYER_NAME_LENGTH];
+  char name[MAX_PLAYER_NAME_LENGTH + 1];
   int number_of_moves;
 } Score;
 typedef struct 
@@ -56,6 +56,8 @@ void load_scores(Darr *score_list, char *level_name){
   while (fgets(buff, MAX_SCORE_LENGTH, f) != NULL){
     buff[strcspn(buff, "\r\n")] = '\0';
     char *p_div = strchr(buff, ' ');
+    if(p_div == NULL) continue;
+
     *(p_div++) = '\0'; 
     Score score = (Score){
       .number_of_moves = atoi(buff),
