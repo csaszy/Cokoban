@@ -15,14 +15,14 @@
  * @brief Egy pálya teljes játékállapota.
  */
 typedef struct {
-    i32Vec2 player;         /**< A játékos pozíciója (x: oszlop, y: sor). */
-    i32Vec2 size;           /**< A pálya mérete (x: szélesség, y: magasság). */
-    char **map;             /**< A térkép, `map[y][x]` indexeléssel; a cellák @ref Game_CellType értékek. */
-    int wallcount;          /**< A falak száma. Collision chekingnél szükséges, a játék során nem változik. */
-    int boxcount;           /**< A dobozok száma. */
-    char *p_player_name;    /**< A játékos neve. */
-    char *p_level_name;      /**< A pálya neve (a fájl neve kiterjesztés nélkül). Nem másolat, mint a játékosnév. */
-    unsigned int move_count; /**< A sikeres lépések száma. */
+  i32Vec2 player;         /**< A játékos pozíciója (x: oszlop, y: sor). */
+  i32Vec2 size;           /**< A pálya mérete (x: szélesség, y: magasság). */
+  char **map;             /**< A térkép, `map[y][x]` indexeléssel; a cellák @ref Game_CellType értékek. */
+  int wallcount;          /**< A falak száma. Collision chekingnél szükséges, a játék során nem változik. */
+  int boxcount;           /**< A dobozok száma. */
+  char *p_player_name;    /**< A játékos neve. */
+  char *p_level_name;      /**< A pálya neve (a fájl neve kiterjesztés nélkül). Nem másolat, mint a játékosnév. */
+  unsigned int move_count; /**< A sikeres lépések száma. */
 } Game_State;
 
 /**
@@ -31,21 +31,21 @@ typedef struct {
  *          lásd: http://sokoban.org/about_sokoban.php
  */
 typedef enum {
-    CT_MAN = '@',           /**< a játékos */
-    CT_MAN_ON_GOAL = '+',   /**< a játékos egy célmezőn */
-    CT_BOX = '$',           /**< doboz */
-    CT_BOX_ON_GOAL = '*',   /**< doboz egy célmezőn */
-    CT_WALL = '#',          /**< fal */
-    CT_GOAL = '.',          /**< célmező */
-    CT_FLOOR  = ' ',        /**< padló */
+  CT_MAN = '@',           /**< a játékos */
+  CT_MAN_ON_GOAL = '+',   /**< a játékos egy célmezőn */
+  CT_BOX = '$',           /**< doboz */
+  CT_BOX_ON_GOAL = '*',   /**< doboz egy célmezőn */
+  CT_WALL = '#',          /**< fal */
+  CT_GOAL = '.',          /**< célmező */
+  CT_FLOOR  = ' ',        /**< padló */
 } Game_CellType;
 
 /** @brief A játékos mozgásának iránya. */
 typedef enum {
-    DIR_UP = 0b00,      /**< fel */
-    DIR_DOWN = 0b11,    /**< le */
-    DIR_LEFT = 0b01,    /**< balra */
-    DIR_RIGHT = 0b10    /**< jobbra */
+  DIR_UP = 0b00,      /**< fel */
+  DIR_DOWN = 0b11,    /**< le */
+  DIR_LEFT = 0b01,    /**< balra */
+  DIR_RIGHT = 0b10    /**< jobbra */
 } Game_Direction;
 
 /**
