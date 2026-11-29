@@ -10,7 +10,7 @@
 #include <tui.h>
 
 void main_game_loop(){
-    const i32Vec2 default_screen_size = {80, 30};
+    const i32Vec2 default_screen_size = {60, 25};
     i32Vec2 terminal_window_size = {0};
 
     CONSOLE_SCREEN_BUFFER_INFO csbi;
@@ -19,7 +19,7 @@ void main_game_loop(){
     terminal_window_size.y = csbi.srWindow.Bottom - csbi.srWindow.Top;
 
     Screen *screen = NULL;
-    if(terminal_window_size.x > 10 && terminal_window_size.y > 10){
+    if(terminal_window_size.x > 60 && terminal_window_size.y > 25){
         screen = tui_create_screen(terminal_window_size);
     }else{
         screen = tui_create_screen(default_screen_size);
