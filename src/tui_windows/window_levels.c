@@ -133,7 +133,7 @@ void w_levels_init(TuiObject *root, EventSystem *event_system){
     .offset = i32vec2_create(HINT_PADDING_X, -HINT_PADDING_Y),
     .size = i32vec2_create(0, 0) 
   });
-  wc_set_hint_text_helper(hint_scoreboard, "[D] Dicseglista");
+  wc_set_hint_text_helper(hint_scoreboard, "[D] Dicsoseglista");
   tui_tuiobj_set_render_action(hint_scoreboard, wc_hint_render_action);
 
   TuiObject *hint_start = tui_create_tuiobj(window_root, &(TuiObjectDimensions){

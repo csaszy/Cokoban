@@ -47,8 +47,9 @@ void name_field_on_event(TuiObject *self, TUI_Event event){
 
   NamefieldData *state = (NamefieldData *)self->state;
   int len = strlen(state->str); 
-
-  switch (event.keypress.key) {
+  
+  int key;
+  switch (key = event.keypress.key) {
     case KEY_ENTER:
       if(len == 0) break;
       tui_events_push((TUI_Event){
@@ -62,7 +63,7 @@ void name_field_on_event(TuiObject *self, TUI_Event event){
       }
       break;
     default:
-      if(len < MAX_PLAYER_NAME_LENGTH){
+      if(len < MAX_PLAYER_NAME_LENGTH && key >= 32 && key <= 'z'){ //32 = space
         state->str[len] = event.keypress.key;
       }
       break;
