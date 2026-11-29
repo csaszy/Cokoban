@@ -49,7 +49,8 @@ Az *econio* könyvtár az infoc-ről lett beszerezve.
 
 ## A dokumentáció felépítése
 
-1. @subpage build_page, a program lefordítása és elindítása
-2. @subpage vec2_doc, a vektor könyvtár
-3. @subpage darr_doc, a dinamikus lista könyvtár
-4. @subpage tui_doc, a TUI könyvtár
+1. @subpage user_docs_page, a játék használata és irányítása
+2. @subpage build_page, a program lefordítása és elindítása
+3. @subpage vec2_doc, a vektor könyvtár
+4. @subpage darr_doc, a dinamikus lista könyvtár
+5. @subpage tui_doc, a TUI könyvtár
