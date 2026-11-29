@@ -16,4 +16,6 @@
  */
 void w_levels_init(TuiObject *root, EventSystem *event_system);
 
+/** @} */
+
 #endif
