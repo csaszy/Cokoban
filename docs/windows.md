@@ -7,6 +7,8 @@ Az „ablak” ebben a projektben egy olyan UI részfa, amely **az egész képer
 
 Az ablak megszüntetése nem az ablak dolga: ezt a `window_context` végzi a @ref tui_remove_and_free_all_child hívásával, ami rekurzívan felszabadítja az ablak összes elemét és azok állapotát (a @ref TuiObject::state_free_action függvényeken keresztül).
 
+**Fontos megjegyzés:** Az ablakok `.c` fájljaiban lévő belső függvények (a renderelő és az eseménykezelő callbackek, a segédfüggvények) nincsenek külön dokumentálva az API-referenciában: ezek csak az adott ablak felületét írják le (milyen elemek vannak, hogyan rajzolódnak ki, melyik billentyűre mit csinálnak). Az ablakok működését az alábbi ablakleírások mutatják be, a referencia (@ref windows_module) pedig csak a `w_*_init` belépési pontokat és a közös elemeket tartalmazza.
+
 ## A window_context
 
 A `window_context` (@ref w_context_init) egyetlen @ref TuiObject, amely a UI fában közvetlenül a gyökér alatt van, a méretét a gyökértől kapja, és az aktív ablak az ő gyermeke. Két feladata van:
