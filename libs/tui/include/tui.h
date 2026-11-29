@@ -1,63 +1,78 @@
 #ifndef TUI_H
 #define TUI_H
 
+#include <econio/econio.h>
+#include <vec2.h>
+#include <darr.h>
+#include "events.h"
+
 /**
  * @defgroup tui_module tui könyvtár 
  * @brief UI objektumok, azok renderelése, és eventek.
  * @{
  */
 
-#include <econio/econio.h>
-#include <vec2.h>
-#include <darr.h>
-#include "events.h"
-
-
+/** @brief Szimpla alapértelmezett cella  */
 #define DEFAULT_CELL (Cell) {       \
   .background_color = COL_BLACK,    \
   .foreground_color = COL_WHITE,    \
   .c = ' '                          \
 }                      
 
+/** @brief Egy elem elhelyezkedése a szülőjén belül. */
 typedef enum {
-  ALIGN_START,
-  ALIGN_CENTER,
-  ALIGN_END
+  ALIGN_START,  /**< A szülő eleje (bal széle / teteje). */
+  ALIGN_CENTER, /**< A szülő közepe. */
+  ALIGN_END     /**< A szülő vége (jobb szél / alja). */
 } TuiAlignment;
 
+/** @brief A terminál egyetlen "karakterhelye". */
 typedef struct{
   char c;
   int foreground_color;
   int background_color;
 } Cell;
 
+/**
+ * @brief A képernyő tartalmát tároló két buffer-t tartalmazó adatstruktúra.
+ * @details A @ref tui_putc és @ref tui_puts a @ref Screen::curr_content
+ *  pufferbe ír, a @ref tui_draw_diff pedig csak a
+ *  @ref Screen::prev_content -től eltérő cellákat írja ki a terminálra.
+ *  Mindkét puffer `size.x * size.y` cellát tartalmaz, soronként
+ *  egymás után.
+ */
 typedef struct{
-  i32Vec2 size;
-  Cell *prev_content;
-  Cell *curr_content;
+  i32Vec2 size;         /**< A TUI által használt terminálterület (x: szélesség, y: magasság). */
+  Cell *prev_content;   /**< Az utoljára kirajzolt állapot. */
+  Cell *curr_content;   /**< A most renderelt állapot. */
 } Screen;
 
+/** 
+ * @brief Egy @ref TuiObject létrehozásához szükséges kezdeti 
+ * "elhelyezkedési és méret" adatok. 
+ */
 typedef struct TuiObjectDimensions{
-  TuiAlignment horizontal_alignment;
-  TuiAlignment vertical_alignment;
-  i32Vec2 offset;
-  i32Vec2 size;
+  TuiAlignment horizontal_alignment; /**< Vízszintes igazítás a szülőn belül */
+  TuiAlignment vertical_alignment;   /**< Függőleges igazítás a szülőn belül */
+  i32Vec2 offset;                    /**< Eltolás az igazított helyzettől */
+  i32Vec2 size;                      /**< Az elem mérete */
 } TuiObjectDimensions;
 
+/** @brief Egy UI elem.  */
 typedef struct TuiObject{
-  struct TuiObject *parent;
-  Darr *children;
-  TuiAlignment horizontal_alignment;
-  TuiAlignment vertical_alignment;
-  i32Vec2 offset;
-  i32Vec2 size;
-  i32Vec2 _global_offset;
-  void (*render_action)(struct TuiObject*, Screen *); //self pointer 
-  void (*on_event)(struct TuiObject*, TUI_Event);
-  EventSystem *p_event_system;
-  int state_size;
-  void *state;
-  void (*state_free_action)(void *);
+  struct TuiObject *parent;     /**< A szülő elem (gyökér esetén NULL) */
+  Darr *children;     /**< A gyermekekre mutató pointerek listája (`TuiObject *` elemek) */
+  TuiAlignment horizontal_alignment;      /**< Vízszintes igazítás a szülőn belül */
+  TuiAlignment vertical_alignment;    /**< Függőleges igazítás a szülőn belül */
+  i32Vec2 offset;     /**< Eltolás az igazított helyzettől */
+  i32Vec2 size;     /**< Az elem mérete */
+  i32Vec2 _global_offset;     /**< Belső: az elem bal felső sarkának abszolút pozíciója, a renderelés során számítódik ki */
+  void (*render_action)(struct TuiObject*, Screen *); /**< Megrajzolja az elemet. Első paramétere magára az elemre mutat. */ 
+  void (*on_event)(struct TuiObject*, TUI_Event);     /**< Eseménykezelő, lásd @ref tui_events_subscribe. Lehet NULL. */
+  EventSystem *p_event_system;      /**< Az eseményrendszer */
+  int state_size;       /**< Az állapot mérete bájtban. */
+  void *state;        /**< Tetszőleges, az elemhez tartozó adat, lásd @ref tui_tuiobj_add_state */
+  void (*state_free_action)(void *);    /**< Felszabadításkor meghívódik az állapottal, hogy a benne tárolt foglalásokat felszabadítsa. Lehet NULL. */
 } TuiObject;
 
 void tui_SET_ALL(TuiObject *obj, Screen *s, Cell c);
