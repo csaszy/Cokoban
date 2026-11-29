@@ -91,6 +91,7 @@ TuiObject *tui_create_tuiobj(TuiObject *parent, const TuiObjectDimensions *dimen
 /**
  * @brief 
  * Rekurzívan felszabadítja a megadott @p tuiobj -et, annak gyermekeit, és állapotát.
+ * Kiveszi a szülő gyermekeinek listájából a felszabadítandó objektumot.
  * 
  * @param tuiobj a felszabadítani kívánt UI elem
  */

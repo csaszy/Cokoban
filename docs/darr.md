@@ -1,4 +1,4 @@
-# A _darr_ könyvtár leírása {#darr_doc}
+# A darr könyvtár leírása {#darr_doc}
 
 ## Célja
 

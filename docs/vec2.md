@@ -1,4 +1,4 @@
-# A _vec2_ könyvtár leírása {#vec2_doc}
+# A vec2 könyvtár leírása {#vec2_doc}
 
 ## Célja
 

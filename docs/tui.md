@@ -1,5 +1,5 @@
 
-# A _tui_ könyvtár leírása {#tui_doc}
+# A tui könyvtár leírása {#tui_doc}
 
 ## Célja
 

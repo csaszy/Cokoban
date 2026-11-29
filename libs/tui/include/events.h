@@ -80,7 +80,7 @@ typedef struct{
  */
 EventSystem *tui_create_event_system();
 /**
- * @brief Felszabadítja az eseményrendszert és az esetlegesen benn maradt eseményeket.
+ * @brief Felszabadítja az eseményrendszert és az esetlegesen benne maradt eseményeket.
  * 
  * @param event_system a felszabadítandó objektum
  */
