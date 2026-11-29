@@ -52,7 +52,7 @@ void w_win_init(TuiObject *root, EventSystem *event_system, char *player_name, c
   TuiObject *window_root = tui_create_tuiobj(root, &(TuiObjectDimensions){
     .horizontal_alignment = ALIGN_START,
     .vertical_alignment = ALIGN_START,
-    .offset = i32vec2_create(0, 3),
+    .offset = i32vec2_create(0, 0),
     .size = root->size 
   });
   tui_tuiobj_set_render_action(window_root, wc_root_render_action);

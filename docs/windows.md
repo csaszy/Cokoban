@@ -81,7 +81,7 @@ window_root       (állapota: Game_State)
 
 * **Állapot:** az ablak gyökerének állapota MAGA a @ref Game_State (lásd @ref game_page). A felszabadításkor a @ref game_free_game_state_internals szabadítja fel a pálya térképét. A `game_view` állapota csak egy pointer erre a játékállapotra, hogy a szülőt ne kelljen a fán keresztül elérnie.
 * **Megjelenítés:** a `game_view` a pálya minden celláját **két karakter szélesen** rajzolja ki (a cella karaktere és egy space). A terminál karakterei körülbelül kétszer olyan magasak, mint szélesek, így a pálya ettől lesz közel négyzetes. A renderelés csak olvassa az állapotot.
-* **Fogadott események:** a gyökér a nyilakat (lépés), az R billentyűt (újraindítás: a térkép felszabadítása és újratöltése) és az Esc billentyűt kezeli. Minden billentyű feldolgozása után ellenőrzi, hogy megnyerték-e a pályát.
+* **Fogadott események:** a gyökér a nyilakat (lépés), az R billentyűt (újraindítás: a térkép felszabadítása és újratöltése), az Esc billentyűt és a C billentyűt kezeli. A C egy tesztelési segédfunkció: azonnal @ref EVENT_WONGAME eseményt küld az aktuális lépésszámmal, a pálya megoldása nélkül. Minden billentyű feldolgozása után az ablak ellenőrzi, hogy megnyerték-e a pályát.
 * **Küldött események:** @ref EVENT_GOTOLEVELSELECET (Esc), @ref EVENT_WONGAME (a pálya megoldásakor, a lépésszámmal).
 
 ### Győzelem (window_win)

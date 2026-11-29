@@ -61,10 +61,13 @@ A kiválasztott pálya a képernyő közepén jelenik meg.
 | R | a pálya újraindítása az elejéről |
 | Esc | vissza a pályaválasztóra |
 | Q | kilépés |
+| C | a pálya azonnali megoldása (tesztelési segédfunkció, lásd lent) |
 
 **Lépések számolása:** minden végrehajtott lépés számít. A lépésszám a pálya megoldása után a dicsőséglistában jelenik meg.
 
 A játékos akkor nyer ha minden dobozt eljuttatott egy célmezőre. Ekkor a program automatikusan a győzelem ablakra lép.
+
+**A C billentyű tesztelésre szolgál.** Megnyomására a program úgy veszi, mintha a pálya meg lenne oldva. Átlép a győzelem ablakra, és az eddig megtett lépésszámmal elmenti az eredményt a pálya dicsőséglistájára.
 
 ### Győzelem
 

@@ -38,6 +38,7 @@ void game_root_on_event(TuiObject *self, TUI_Event event){
             .won_game.type = EVENT_WONGAME,
             .won_game.move_count = game_state->move_count
         }, self->p_event_system);
+        break;
     default:
       break;
   }
